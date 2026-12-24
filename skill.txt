@@ -1,0 +1,74 @@
+---
+name: motion-xray
+description: Choose the right open-source repo for a motion design or video job, check its licence, build the shot and render it to MP4. Use for launch videos, explainers, kinetic type, 3D scenes, shader looks, physics shots and soundtracks made with code.
+---
+
+# Motion X-ray
+
+## 1. Read the shot in five layers
+Before you pick a tool, write one line for each layer. If a reference clip is attached, take stills every half second and describe them the same way.
+
+1. Frame: what is on screen, the format, the length, where text goes.
+2. Shape: flat, vector, or real 3D geometry.
+3. Light: flat colour, glow, reflections, grain.
+4. Motion: what moves, what stays still, and what leads the eye.
+5. Timing: when the picture is busy and when it rests. Mark the hits that need sound.
+
+The layer that carries the shot decides the tool.
+
+## 2. Pick the repo
+Name your pick and the reason in one line before you write code.
+
+| Job | Repo | Start |
+|---|---|---|
+| Finished film in a set style | lemomo-ai/lemo-opuscar | `claude plugin marketplace add lemomo-ai/lemo-opuscar`, then `claude plugin install lemo-opuscar@lemolab` |
+| Whole production from a brief | OpenMontageInc/OpenMontage | `git clone https://github.com/OpenMontageInc/OpenMontage` |
+| HTML to MP4 | heygen-com/hyperframes | `npx hyperframes init` |
+| Product promo | Vincentwei1021/video-shotcraft | `npx skills add Vincentwei1021/video-shotcraft` |
+| Launch video for a repo or site | latent-spaces/brag | `npx skills add https://github.com/latent-spaces/brag --skill brag` |
+| Rebuild a reference video | nexu-io/openmotion | `npx skills add nexu-io/openmotion --skill openmotion` |
+| Stickman story | doorlessai/stickman-video-director | clone it and point the agent at its skill |
+| Explainer in a channel style | doorlessai/explainer-video | `npx skills add doorlessai/explainer-video` |
+| Moving paintings | alchaincyf/huashu-art-motion | `npx skills add alchaincyf/huashu-art-motion` |
+| Camera moves and AI footage | openfilm/openfilm | `npx skills add openfilm/openfilm` |
+| Polish a stiff animation | Tejashmakwana/motionmaxxing | `git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing` |
+| Photoreal 3D | ahujasid/mcp-for-blender | `uvx mcp-for-blender setup` |
+| 3D in a browser | mrdoob/three.js | `npm i three` |
+| Bloom, grain, lens effects | pmndrs/postprocessing | `npm i postprocessing three` |
+| Liquid and marble shaders | patriciogonzalezvivo/lygia | `git clone https://github.com/patriciogonzalezvivo/lygia` |
+| Physics: sand, jelly, water | Genesis-Embodied-AI/genesis-world | `pip install genesis-world` |
+| Video from React and data | remotion-dev/remotion | `npm i remotion @remotion/cli react react-dom` |
+| Staggers and timelines | greensock/GSAP | `npm i gsap` |
+| Line drawing | juliangarnier/anime | `npm i animejs` |
+| Thousands of particles | pixijs/pixijs | `npm i pixi.js` |
+| Maths and diagrams | ManimCommunity/manim | `pip install manim` |
+| Effects for a live site | DavidHDev/canvas-ui | `npx shadcn@latest add @canvas-ui/liquid-react` |
+| 3D interface blocks | MengTo/threeui | `npm install @designcodeio/threeui` |
+| Music and hits | Tonejs/Tone.js | `npm i tone` |
+
+## 3. Check the licence before paid work
+- LYGIA: noncommercial, with a 30-day commercial trial.
+- Remotion: a for-profit company with more than 3 employees needs a Company License.
+- OpenMontage: AGPL-3.0. Offering a changed version as an online service means publishing its source.
+- MCP for Blender: GPL-3.0 covers the tool. What you make in Blender is yours.
+- canvas-ui: fine inside your product. You may not resell the components.
+- lemo-opuscar: films you make are yours, client work included. Do not resell the style guides.
+- GSAP: free for commercial work, except inside a no-code animation builder that competes with Webflow.
+
+## 4. Build every frame on demand
+Write one function, `seek(t)`, that draws the exact picture for second `t`. Keep `Math.random()`, `Date.now()` and `requestAnimationFrame` out of it. Seed the noise. Run physics once, save the positions, then play them back.
+
+Traps that cost us a render:
+- GSAP and Anime.js timelines have a `then` method. Returned from an async function, they hang it.
+- p5.js 2 and other async drawing calls need `await` before you read the canvas.
+- lottie-web edits the JSON you pass in. Deep-copy it.
+- three.js instance colours multiply the material colour. Keep the material white.
+- WebGL canvases read back black without `preserveDrawingBuffer: true`.
+- Manim's MP4 has no colour tags. Convert to bt709 before joining clips.
+
+## 5. Look, then render once
+Draw six stills across the shot at small size, put them on one sheet and check it for empty, clipped or unreadable frames. Fix those. Render the full size once.
+
+To film anything that runs in a browser, open it in headless Chromium, call `seek(frame / fps)`, read the canvas or take a screenshot, and pipe the frames to ffmpeg:
+
+`ffmpeg -f image2pipe -c:v mjpeg -framerate 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 18 -colorspace bt709 -color_primaries bt709 -color_trc bt709 out.mp4`

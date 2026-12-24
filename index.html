@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion X-ray</title>
+<link rel="icon" href="avatar.jpg">
+<meta name="description" content="24 open-source repos that make motion and video from code. Watch each clip, run the scanner over it, then take the link, the install line or the prompt.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://deleo-motion-studio.vercel.app/"><meta property="og:title" content="24 open-source repos that make motion and video from code"><meta property="og:description" content="Watch each clip, run the scanner over it, then take the link, the install line or the prompt."><meta property="og:image" content="https://deleo-motion-studio.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://deleo-motion-studio.vercel.app/og.jpg">
+<meta name="claude:search" content="A black, animated gallery of 24 popular open-source GitHub repos for motion design and code-made video. A scanner line sweeps a full-screen film and turns it into an X-ray of edges and movement. Repos sit in six rows by job, with clips that open on hover, stars, licence, copy link and copy install. A player on top runs through all 24 clips with a scanner line. An Add skill panel: pasting a post link reveals a free Claude Code skill and 24 prompts.">
+<style>
+@font-face{font-family:Doto;src:url(dots.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Funnel;src:url(text.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+:root{color-scheme:dark;--ink:#f5f4f0;--soft:#a3a3ab;--line:#2b2b31;--hot:#ff7a3d;--heat:linear-gradient(90deg,#2b0a5e,#8c1d7f,#e8532b,#ffb52e,#fff6d0);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#000;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:none;color:var(--ink);font:400 16px/1.5 Funnel,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:480;letter-spacing:-.028em;text-wrap:balance}.dot{font-family:Doto,monospace;font-weight:900;font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:.22em}button,input{font:inherit;color:inherit}button{cursor:pointer}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.w{max-width:1560px;margin:auto;padding-inline:clamp(16px,2.8vw,48px)}
+.b{min-height:44px;padding:0 18px;border:1px solid #56565e;border-radius:99px;background:rgba(0,0,0,.35);font-weight:560;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.b:hover{border-color:#fff;background:#fff;color:#000}.b.on{background:var(--ink);border-color:var(--ink);color:#000}.b.on:hover{background:var(--hot);border-color:var(--hot)}
+:focus-visible{outline:2px solid #ffb52e;outline-offset:3px}
+/* headings are scanned in: outline first, then the fill behind a hot line */
+.sc{position:relative;display:block;width:fit-content;max-width:100%;--p:0%;transition:--p 1.1s cubic-bezier(.6,0,.2,1)}
+.sc.in{--p:100%}
+.sc>span{display:block;padding-bottom:.34em;margin-bottom:-.34em;-webkit-mask:linear-gradient(90deg,#000 var(--p),transparent calc(var(--p) + .1%));mask:linear-gradient(90deg,#000 var(--p),transparent calc(var(--p) + .1%))}
+.sc::before{content:attr(data-t);position:absolute;inset:0;color:#34343a}
+.sc::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--hot);box-shadow:0 0 16px 3px rgba(255,110,50,.7);opacity:0;transition:opacity .3s}
+.sc.in::after{animation:ln 1.7s both}@keyframes ln{0%,80%{opacity:1}100%{opacity:0}}
+h2{font-size:clamp(28px,3.3vw,48px);line-height:1.14}
+.sub{color:var(--soft);max-width:56ch;font-size:16px;margin-top:9px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.sc{--p:100%}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.76);backdrop-filter:blur(18px);animation:dn .7s var(--ease) both}@keyframes dn{from{transform:translateY(-100%)}}
+#bar .w{display:flex;align-items:center;gap:6px;height:64px}
+#bar .me{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.01em;margin-right:14px;white-space:nowrap}#bar .me img{width:30px;height:30px;border-radius:50%}
+#bar .l{padding:9px 11px;border-radius:99px;font-size:15px;color:#b9b9c0;text-decoration:none;white-space:nowrap}#bar .l:hover{color:#fff;background:#1a1a1e}
+#bar i{flex:1}#bar .b{min-height:38px;padding:0 15px;font-size:14.5px}
+#bar .add{gap:8px;padding-left:12px}#bar .add::before{content:"";width:14px;height:14px;background:linear-gradient(#000,#000) 50%/100% 2px no-repeat,linear-gradient(#000,#000) 50%/2px 100% no-repeat;transition:rotate .5s var(--ease)}#bar .add:hover::before{rotate:180deg}
+@media(max-width:980px){#bar .z{display:none}}@media(max-width:760px){#bar .l,#bar .y{display:none}}
+#hero{position:relative;padding-top:clamp(14px,1.8vw,26px)}
+#hero::before{content:"";position:absolute;z-index:-1;inset:0 0 -12%;background:rgb(var(--g,40,120,130));opacity:.42;-webkit-mask:radial-gradient(62% 58% at 50% 46%,#000,transparent);mask:radial-gradient(62% 58% at 50% 46%,#000,transparent);transition:background-color 1.2s}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 40px;margin-bottom:clamp(14px,1.6vw,22px)}
+h1{font-size:clamp(27px,2.95vw,44px);line-height:1.12;max-width:21em}@media(min-width:761px){.lead{flex-wrap:nowrap}.lead p{flex:0 0 33ch}}.lead p{color:var(--soft);max-width:40ch;font-size:15.5px;line-height:1.42}
+#stage{position:relative;height:clamp(270px,min(47vw,54svh),700px);border-radius:16px;overflow:hidden;background:#0b0b0d url(clips/island.jpg) center/cover;cursor:crosshair}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage>span{position:absolute;z-index:2;pointer-events:none;font-size:21px;line-height:1;text-shadow:0 0 10px #000,0 0 3px #000}#num{left:18px;top:17px}#tc{right:18px;top:17px}
+#see{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(0,0,0,.66);backdrop-filter:blur(10px)}#see button{border:0;background:none;border-radius:99px;min-height:34px;padding:0 13px;font-size:14px;color:#c9c9cf}#see button:hover{color:#fff}#see [aria-pressed=true]{background:#fff;color:#000}
+#hold{position:absolute;z-index:2;left:12px;bottom:12px;min-height:42px;border:0;border-radius:99px;background:rgba(0,0,0,.66);backdrop-filter:blur(10px);padding:0 16px;font-size:14px}#hold:hover{background:#fff;color:#000}
+#strip{display:flex;gap:3px;height:52px;margin-top:8px}
+#strip button{position:relative;flex:1 1 0;border:0;padding:0;border-radius:5px;overflow:hidden;background:#111 center/cover;opacity:.55;transition:flex-grow .6s var(--ease),opacity .3s;animation:st .6s calc(.5s + var(--i)*28ms) var(--ease) both}@keyframes st{from{transform:translateY(24px);opacity:0}}
+#strip button:hover{flex-grow:2.4;opacity:1}#strip [aria-pressed=true]{flex-grow:5;opacity:1;box-shadow:inset 0 0 0 1.5px #fff}
+#strip button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--t,0%);background:var(--hot)}
+#now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 34px;align-items:center;margin-top:16px;min-height:74px}
+#now .a{overflow:hidden}#now .a>div{animation:sw .55s var(--ease) both}@keyframes sw{from{transform:translateY(100%);opacity:0}}
+#now h3{font-size:22px;line-height:1.25;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}#now h3 span{font-size:18px;font-weight:600;color:#ffb52e;letter-spacing:0}#now h3 small{font-size:14.5px;font-weight:400;letter-spacing:0;color:var(--soft)}
+#now p{color:#cbcbd1;font-size:15.5px;line-height:1.42;margin-top:3px}
+#now .do{margin:0}
+.cred{font-size:13px;color:#8d8d95;margin-top:12px}
+@media(max-width:480px){#paste{display:none!important}}
+@media(max-width:760px){#now{grid-template-columns:minmax(0,1fr)}#strip{overflow-x:auto;scrollbar-width:none}#strip button{flex:0 0 46px}#strip [aria-pressed=true]{flex:0 0 92px}#stage{height:62vw}#see button{padding:0 10px}}
+</style>
+<header id="bar"><div class="w"><a class="me" href="#hero"><img src="avatar.jpg" alt=""><span>Motion X-ray</span></a><a class="l" href="#repos">Repos</a><a class="l z" href="#layers">X-ray</a><a class="l" href="#all">Compare</a><i></i><button class="b y" data-o="prompts">Prompts</button><button class="b z" id="links0">Copy links</button><a class="b y" href="https://x.com/defileo">Follow</a><button class="b on add" data-o="skill">Add skill</button></div></header>
+<section id="hero"><div class="w">
+  <div class="lead"><h1>24 open-source repos that make motion and video from code</h1><p>Watch each clip, run the scanner over it, then take the link, the install line or the prompt.</p></div>
+  <div id="stage"><canvas id="gl0" aria-hidden="true"></canvas><span class="dot" id="num"></span><span class="dot" id="tc"></span><button id="hold">Pause</button><div id="see" role="group" aria-label="What the scanner shows"><button data-m="3" aria-pressed="true">Movement</button><button data-m="1" aria-pressed="false">Shape</button><button data-m="2" aria-pressed="false">Light</button></div></div>
+  <div id="strip" aria-label="All 24 clips"></div>
+  <div id="now"><div class="a" id="nowa"></div><div class="do"><button class="b on" id="n1">Get the prompt</button><button class="b" id="n2">Copy link</button><button class="b" id="n3">Copy install</button></div></div>
+</div></section>
+
+<style>
+#repos{padding-top:clamp(80px,9vw,140px)}
+.job{margin-top:clamp(40px,4.2vw,66px)}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 40px;margin-bottom:13px}
+.job h3{font-size:clamp(20px,1.75vw,26px);line-height:1.3}.job header p{color:var(--soft);font-size:15px}
+.reel{display:flex;gap:8px;height:clamp(400px,33vw,500px)}
+.t{position:relative;flex:1 1 0;overflow:hidden;border-radius:14px;background:#0b0b0d;cursor:pointer;transition:flex-grow .75s var(--ease),clip-path .9s var(--ease),transform .9s var(--ease);clip-path:inset(100% 0 0 0 round 14px);transform:translateY(46px)}
+.reel.in .t{clip-path:inset(0 round 14px);transform:none}.reel.in .t:nth-child(2){transition-delay:0s,.09s,.09s}.reel.in .t:nth-child(3){transition-delay:0s,.18s,.18s}.reel.in .t:nth-child(4){transition-delay:0s,.27s,.27s}
+.t.open{flex-grow:3.3}
+.t video{position:absolute;left:50%;top:0;height:58%;width:auto;aspect-ratio:16/9;min-width:100%;object-fit:cover;transform:translateX(-50%);filter:saturate(.55) brightness(.62);transition:filter .6s}
+.t.open video,.t:hover video{filter:none}
+.t::before{content:"";position:absolute;inset:auto 0 0;height:42%;background:#111114;z-index:1}
+.beat{position:absolute;z-index:2;left:0;right:0;top:calc(58% - 25px);height:26px;display:flex;align-items:flex-end;gap:1px}
+.beat i{flex:1;min-height:1px;transform-origin:bottom;transform:scaleY(.25);transition:transform .7s var(--ease)}.open .beat i,.beat.still i{transform:none}
+.beat b{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff}
+.nm{position:absolute;z-index:3;left:16px;right:12px;top:calc(58% + 14px)}
+.nm h4{margin:0;font-weight:600;letter-spacing:-.015em;font-size:15.5px;line-height:1.25;transition:font-size .5s var(--ease)}.nm span{font-size:14.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.open .nm{right:auto;width:35%}.open .nm h4{font-size:20px}
+.inf{position:absolute;z-index:3;right:16px;bottom:14px;top:calc(58% + 16px);width:58%;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .5s var(--ease);pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
+.open .inf{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+.inf p{font-size:15px;line-height:1.36}.inf small{display:block;font-size:13.5px;line-height:1.35;color:var(--soft);margin-top:4px}
+.do{display:flex;gap:6px;margin-top:8px}.do .b{min-height:36px;padding:0 13px;font-size:14px}
+.tag{position:absolute;z-index:3;left:14px;top:13px;font-size:13px;font-weight:560;background:rgba(0,0,0,.66);border-radius:99px;padding:4px 11px;opacity:0;transition:opacity .4s}.open .tag{opacity:1}.tag.no{background:#e8532b;color:#000}.tag.ask{background:#ffb52e;color:#000}
+@media(max-width:700px){.reel{height:auto;flex-direction:column}.t{flex:none;height:78px;transition:height .7s var(--ease),clip-path .9s,transform .9s}.t.open{height:440px}.t video{height:240px}.t:not(.open) video{height:78px;opacity:.6}.t::before{height:200px}.t:not(.open)::before{height:0}.beat{top:215px}.t:not(.open) .beat{display:none}.nm{top:20px;display:flex;justify-content:space-between;align-items:baseline;right:16px}.nm h4{font-size:16px;text-shadow:0 0 12px #000}.nm span{color:#fff}.open .nm{top:252px;width:auto;right:16px}.inf{left:16px;width:auto;top:290px}.tag{top:12px}}
+</style>
+<section id="repos"><div class="w">
+  <h2 class="sc" data-t="Pick by the job"><span>Pick by the job</span></h2>
+  <p class="sub">Six jobs, four repos each. Point at a clip to open it, click it to run the X-ray over it.</p>
+  <div id="jobs"></div>
+</div></section>
+
+<style>
+#layers{padding-top:clamp(90px,10vw,160px)}
+#wall{position:relative;height:clamp(300px,39vw,620px);margin-top:28px;cursor:crosshair}#wall canvas{position:absolute;inset:0;width:100%;height:100%}
+#legend{display:grid;grid-template-columns:var(--c,1fr 1fr 1fr 1fr 1fr);gap:0;margin:0;padding:0;list-style:none}
+#legend li{padding:16px 14px 0 0;opacity:.62;transition:opacity .3s}#legend li.on{opacity:1}
+#legend h3{font-size:18px;line-height:1.3}#legend em{font-style:normal;font-size:15px;font-weight:560;font-variant-numeric:tabular-nums;color:#ffb52e}
+#legend p{font-size:14.5px;line-height:1.36;color:var(--soft);margin-top:3px}#legend button{display:block;border:0;background:none;padding:3px 0;font-size:15px;font-weight:560;text-decoration:underline;text-decoration-color:#66666f;text-underline-offset:.22em;text-align:left}
+#legend div{margin-top:7px}
+@media(max-width:700px){#legend{grid-template-columns:1fr 1fr!important}#wall{height:92vw}}
+</style>
+<section id="layers"><div class="w"><h2 class="sc" data-t="One frame, five readings"><span>One frame, five readings</span></h2><p class="sub">Every strip shows the same film, read live from its pixels. Each reading points to the repos that are strongest at it.</p></div>
+  <div id="wall"><canvas id="gl1" aria-hidden="true"></canvas></div><div class="w"><ul id="legend"></ul></div>
+</section>
+
+<style>
+#skill{padding-top:clamp(90px,10vw,160px)}
+#add{position:fixed;inset:0 0 0 auto;margin:0;width:min(600px,100vw);height:100dvh;max-height:none;border:0;border-left:1px solid #33333a;border-radius:0;background:#0b0b0d}
+#add[open]{display:flex;flex-direction:column;animation:sl .55s var(--ease)}@keyframes sl{from{transform:translateX(100%)}}#add::backdrop{background:rgba(0,0,0,.6);animation:fd .4s}@keyframes fd{from{opacity:0}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.db{padding:18px;overflow:auto;flex:1;display:flex;flex-direction:column}
+.seg{display:flex;gap:2px;background:#1a1a1e;border-radius:99px;padding:4px}.seg button{border:0;background:none;border-radius:99px;min-height:36px;padding:0 16px;font-size:15px;color:#b9b9c0}.seg [aria-pressed=true]{background:#fff;color:#000}
+.path{font-size:14.5px;line-height:1.55;color:var(--soft);margin-top:18px}.path button{border:0;background:#1a1a1e;border-radius:6px;padding:3px 8px}.path code{color:#eceae4;font-size:13px}
+.film{position:relative;flex:1 1 300px;min-height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0a0a0c;--m:12%}
+.film pre{margin:0;padding:26px clamp(16px,2.6vw,38px);font-size:12.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;position:absolute;inset:0;overflow:hidden}
+.film.free pre{overflow:auto}
+#real{color:#eceae4}.film:not(.free) #real{-webkit-mask:linear-gradient(90deg,transparent calc(var(--m) - 9%),#000 calc(var(--m) - 9%),#000 calc(var(--m) + 9%),transparent calc(var(--m) + 9%));mask:linear-gradient(90deg,transparent calc(var(--m) - 9%),#000 calc(var(--m) - 9%),#000 calc(var(--m) + 9%),transparent calc(var(--m) + 9%));user-select:none}
+#bars{position:absolute;inset:0;user-select:none;-webkit-mask:linear-gradient(90deg,#000 calc(var(--m) - 9%),transparent calc(var(--m) - 9%),transparent calc(var(--m) + 9%),#000 calc(var(--m) + 9%));mask:linear-gradient(90deg,#000 calc(var(--m) - 9%),transparent calc(var(--m) - 9%),transparent calc(var(--m) + 9%),#000 calc(var(--m) + 9%));transition:clip-path 1.5s cubic-bezier(.6,0,.2,1);clip-path:inset(0)}
+#bars span{color:transparent;background:#232328;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.film.free #bars{clip-path:inset(0 0 0 100%);pointer-events:none}
+.film>u{position:absolute;top:0;bottom:0;left:calc(var(--m) - 9%);width:18%;border-inline:2px solid var(--hot);background:rgba(255,110,50,.05);pointer-events:none;transition:opacity .4s}.film.free>u{opacity:0}
+#gate{display:grid;gap:9px;margin-top:16px}
+#ask{display:flex;align-items:center;gap:6px;height:56px;border:1px solid #6a6a73;border-radius:99px;background:#0a0a0c;padding:0 6px 0 20px;transition:border-color .2s}#ask:focus-within{border-color:#fff}
+#ask input{flex:1;height:100%;border:0;background:none;outline:0;font-size:16px}#ask .b{min-height:43px}
+#gate p{font-size:14.5px;line-height:1.45;color:var(--soft)}#gate p b{color:#ffb52e;font-weight:560}
+.got{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.got .b{min-height:44px}
+#plist{position:absolute;inset:0;overflow:auto}#plist div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:start}#plist strong{font-weight:640}#plist p{grid-column:1/-1;color:#c4c4ca;font-size:15px;line-height:1.45}#plist .b{min-height:34px;padding:0 13px;font-size:14px;grid-row:1;grid-column:2}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#term{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px clamp(24px,5vw,90px);align-items:center}
+.tty{border:1px solid var(--line);border-radius:16px;background:#0a0a0c;padding:10px 0}
+.tty button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;border:0;background:none;text-align:left;padding:13px 22px}.tty button+button{border-top:1px solid #1d1d22}
+.tty small{grid-column:1;font-size:14px;color:var(--soft)}.tty code{grid-column:1;font-size:13.5px;line-height:1.5;min-height:1.5em;overflow-wrap:anywhere}.tty em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:560;font-size:15px}.tty button:hover{background:#131317}
+.tty .cur code::after{content:"";display:inline-block;width:8px;height:1.05em;background:var(--hot);vertical-align:-.18em;margin-left:2px}
+@media(max-width:700px){#term{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skill"><div class="w"><div id="term"><div><h2 class="sc" data-t="Add it to Claude Code"><span>Add it to Claude Code</span></h2><p class="sub">One SKILL.md reads your shot, picks the repo, checks the licence and renders to MP4. It comes with a ready prompt for all 24.</p><div class="do" style="margin-top:18px"><button class="b on" data-o="skill">Add skill</button><button class="b" data-o="prompts">See the prompts</button></div></div>
+    <div class="tty"><button><small>Save the skill here</small><code data-c=".claude/skills/motion-xray/SKILL.md"></code><em>Copy</em></button><button><small>Start Claude Code in that folder</small><code data-c="claude --model claude-opus-5-6"></code><em>Copy</em></button><button><small>Describe the shot, its length and size</small><code data-c="/motion-xray a 6 second product reveal, 1080x1350"></code><em>Copy</em></button></div></div></div></section>
+<dialog id="add" aria-label="Add the skill"><div class="dh"><div class="seg" id="seg"><button data-o="skill" aria-pressed="true">Skill</button><button data-o="prompts" aria-pressed="false">24 prompts</button></div><button class="b" id="addx">Close</button></div>
+  <div class="db"><div class="film" id="film"><pre id="real">Loading…</pre><pre id="bars" aria-hidden="true"></pre><u></u><div id="plist" hidden></div></div>
+  <form id="gate"><div id="ask"><input id="url" placeholder="Paste the link to my post" aria-label="Post link" autocomplete="off" inputmode="url"><button type="button" class="b" id="paste">Paste</button><button class="b on">Reveal</button></div><p id="msg"></p></form>
+  <div class="got" id="got" hidden><button class="b on" id="c1">Copy SKILL.md</button><button class="b" id="c2">Copy all 24 prompts</button><a class="b" href="https://x.com/defileo">Follow @defileo</a></div>
+  <p class="path">Save it as <button id="c3"><code>.claude/skills/motion-xray/SKILL.md</code></button> in your project, then type <code>/motion-xray</code> and describe the shot.</p></div></dialog>
+
+<style>
+#all{padding-top:clamp(90px,10vw,160px)}
+.fl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}#q{height:46px;width:min(320px,100%);background:#0c0c0e;border:1px solid #45454d;border-radius:99px;padding:0 20px;font-size:16px}
+.scroll{overflow-x:auto;margin-top:22px;border-top:1px solid #4a4a52}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:15px}
+th{text-align:left;padding:0}th button{border:0;background:none;padding:14px 16px 14px 0;font-size:15px;font-weight:500;color:var(--soft);white-space:nowrap}th button:hover,th[aria-sort] button{color:#fff}
+th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort=ascending] button::after{content:" ↑"}
+td{padding:12px 16px 12px 0;border-top:1px solid #222227;line-height:1.35;transition:padding .35s var(--ease),background .2s}td:nth-child(2),td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
+td button.n{border:0;background:none;padding:0;font-weight:600;font-size:16px;white-space:nowrap}tr:hover td{background:#101013}tr:hover td:first-child{padding-left:16px}
+td .b{min-height:36px;padding:0 13px;font-size:14px}
+#peek{position:fixed;z-index:25;left:0;top:0;width:290px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;pointer-events:none;opacity:0;scale:.8;transition:opacity .25s,scale .35s var(--ease);background:#111}#peek.on{opacity:1;scale:1}#peek video{width:100%;height:100%;object-fit:cover}
+@media(hover:none){#peek{display:none}}
+.end{margin-top:clamp(90px,10vw,150px);border-top:1px solid var(--line);padding-block:34px 44px}
+.fine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 50px;color:var(--soft);font-size:14px;align-items:start}.fine p{max-width:86ch}.fine p+p{margin-top:10px}
+@media(max-width:700px){.fine{grid-template-columns:1fr}}
+</style>
+<section id="all"><div class="w"><h2 class="sc" data-t="All 24, side by side"><span>All 24, side by side</span></h2>
+  <div class="fl"><input id="q" type="search" placeholder="Search: 3D, captions, MIT" aria-label="Search repos"><button class="b" id="links">Copy all 24 links</button></div>
+  <div class="scroll"><table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div><p id="none" class="sub" hidden>Nothing matches. Try a shorter word.</p></div></section>
+<div id="peek"><video muted loop playsinline></video></div>
+<footer class="end"><div class="w"><div class="fine"><div><p>Clips marked “from the repo” are the project's own demos, trimmed and shown under its licence. Clips marked “our render” were written by Claude Opus 5.6 and made with that repo. Stars were read on 24 December 2026.</p><p>Licence notes are a summary and not legal advice. The repos belong to their authors, and this page is not affiliated with them or with Anthropic.</p></div><a class="b" href="https://x.com/defileo">Follow on X</a></div></div></footer>
+
+<style>
+dialog{width:min(1260px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:0;border:1px solid #33333a;border-radius:18px;background:#0a0a0c;color:var(--ink);overflow:auto}
+dialog[open]{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.97)}}dialog::backdrop{background:rgba(0,0,0,.86)}
+.mh{position:sticky;top:0;z-index:3;background:#0a0a0c;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;padding:10px 12px 10px 24px}.mh h3{font-size:22px;line-height:1.3}.mh div{display:flex;gap:6px}
+#view{position:relative;aspect-ratio:16/9;max-height:60vh;width:100%;touch-action:none;cursor:ew-resize;background:#000}#view canvas{position:absolute;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:16/9;display:block}
+dialog .beat{position:relative;top:0;height:40px;background:#000}
+.modes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}.modes button{min-height:40px;padding:0 16px;border:1px solid #45454d;border-radius:99px;background:none;font-size:15px}.modes [aria-pressed=true]{background:var(--ink);color:#000}.modes span{margin:0 8px}
+.mb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 48px;padding:26px 24px 30px}  .mb>div>p:first-child{font-size:18px;line-height:1.4}
+dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:9px 20px;font-size:16px;line-height:1.42}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.ab{display:grid;gap:12px;margin-bottom:18px;font-size:17px;line-height:1.4}.ab b{display:block;font-size:14px;color:var(--soft);font-weight:500}.ab div:first-child span{color:#8a8a92;text-decoration:line-through;text-decoration-color:#e8532b}
+#mp{background:#151519;border-radius:12px;padding:18px 20px;line-height:1.5}#mp.shut{filter:blur(6px);user-select:none}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+@media(max-width:820px){.mb{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg" aria-labelledby="mt">
+  <div class="mh"><h3 id="mt"></h3><div><button class="b" id="prev">Previous</button><button class="b" id="next">Next</button><button class="b on" id="shut">Close</button></div></div>
+  <div id="view" role="slider" tabindex="0" aria-label="X-ray position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><canvas id="gl2"></canvas></div>
+  <div class="beat still" id="mbeat"></div>
+  <div class="modes" id="modes"><button data-m="3" aria-pressed="true">Movement</button><button data-m="1" aria-pressed="false">Shape</button><button data-m="2" aria-pressed="false">Light</button><span id="mhint"></span></div>
+  <div class="mb"><div><p id="md"></p><dl id="mf"></dl></div>
+    <div><div class="ab"><div><b>Without it</b><span id="wo"></span></div><div><b>With it</b><span id="wi"></span></div></div><p id="mp"></p><div class="acts"><button class="b on" id="cp">Copy prompt</button><button class="b" id="cl">Copy link</button><button class="b" id="ci">Copy install</button><a class="b" id="gh">Open repo</a></div></div></div>
+</dialog>
+
+<script>
+{
+// To lock the skill behind a post, put its address here, for example 'https://x.com/defileo/status/123'.
+const POST = '';
+let locked = true;
+const M = {"anime":[3.0,"01464123457888997777766666656557998665312210","200,60,26"],"blender":[2.9,"34444555677778888888888889999988887777766666","200,149,144"],"brag":[7.0,"00111011111100000099752110000000000000000000","85,150,200"],"canvasui":[7.6,"01123454433221933444444432239000020111310011","172,187,200"],"explainer":[12.5,"11111769111111992211119711111119511111146122","200,170,157"],"genesis":[7.2,"11111111111111911112222233333943333322222111","77,135,200"],"gsap":[3.0,"11000122455532322345666542112445699975101100","200,90,62"],"hero":[12.5,"05533321522442141111111111114224643944665649","141,155,200"],"huashu":[3.4,"88880888886543323333344688888099999999999091","200,166,143"],"hyperframes":[3.0,"07642200464200049952133344554432314355412200","200,66,34"],"lemo":[8.0,"66569997666888876788998744311311311311422755","134,176,200"],"lygia":[3.0,"01134567899999988888888887888888876543211000","200,85,57"],"manim":[3.0,"12345667663345668888999999776655123578864210","200,62,32"],"maxx":[6.5,"21111221111111123994233211121111111113113893","200,149,161"],"openfilm":[2.5,"34554444445555555566667787667995044506665043","196,194,200"],"openmontage":[6.0,"29653434535554444455566677888999988878776666","171,183,200"],"openmotion":[6.7,"01122344433000000000000000000000000123579999","200,159,190"],"pixi":[3.0,"00112334578999999986555556899888766542111000","200,75,53"],"postprocessing":[3.0,"02332223456898788776665666677778998632233100","200,94,87"],"remotion":[3.0,"00011787577755655444211134543456789941100000","200,64,31"],"shotcraft":[6.2,"76228933229333323322233323253433423321033210","167,144,200"],"stickman":[7.0,"00100001000000009100000001000001901000000000","113,143,200"],"three":[3.0,"00123445544334333456788887668999987654432100","200,60,29"],"threeui":[4.0,"00000689999888877766445432345556566865677777","200,162,132"],"tone":[3.0,"01247888889988899987677788878898998888742100","200,59,24"]};
+const DAY = { lemo: '11-26', blender: '12-21', hyperframes: '12-24', openmontage: '12-24', three: '12-24', stickman: '12-24', postprocessing: '12-23', shotcraft: '12-24', canvasui: '12-02', openmotion: '12-24', genesis: '12-24', gsap: '11-04', lygia: '12-19', explainer: '12-24', huashu: '12-22', brag: '12-21', pixi: '12-23', remotion: '12-24', openfilm: '12-24', tone: '12-24', threeui: '11-17', manim: '12-24', anime: '12-16', maxx: '10-06' };
+const KIND = { lemo: 'Claude Code plugin', blender: 'Blender add-on', hyperframes: 'Command line tool', openmontage: 'Agent project', shotcraft: 'Agent skill', stickman: 'Agent skill', openmotion: 'Agent skill', explainer: 'Agent skill', huashu: 'Agent skill', brag: 'Agent skill', openfilm: 'Agent skill', maxx: 'Agent skill', genesis: 'Python library', manim: 'Python library', lygia: 'Shader library', canvasui: 'React components', threeui: 'React components' };
+const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const R = (id, name, repo, stars, tag, src, what, wo, wi, install, licence, paid, prompt, keys, big) => ({ id, name, repo, stars, tag, src, what, wo, wi, install, licence, paid, prompt, keys, big });
+const repos = [
+  R('lemo','Lemo-Opuscar','lemomo-ai/lemo-opuscar',32947,'agent',1,'99 film styles for a coding agent. Pick one, tell your story, and it makes the film in code.','You describe a look from scratch for every video.','You name one of 99 finished styles and get its whole rulebook.','claude plugin marketplace add lemomo-ai/lemo-opuscar\nclaude plugin install lemo-opuscar@lemolab','CC BY-NC guides, MIT code','Yes. Films you make are yours, client work included.','Make a 20-second film in the Neon Tubes style about a late-night ramen shop. A neon cat walks from sign to sign, each sign lights up as it passes, and the last one reads OPEN. No narration, city rain in the background.','film style neon anime watercolor plugin',1),
+  R('blender','MCP for Blender','ahujasid/mcp-for-blender',41164,'3d',0,'Lets an agent build and render real 3D scenes inside Blender.','Flat shapes that only suggest depth.','Real geometry, physics, reflections and a camera with focus.','uvx mcp-for-blender setup','GPL-3.0','Yes. The licence covers the tool, not your renders.','In Blender, fill a dark wet studio floor with 160 chrome and black spheres of mixed sizes. Roll one glowing orange sphere through them with rigid body physics, keep it in focus with a shallow lens, and render 3 seconds in Cycles.','blender 3d cycles render physics photoreal',1),
+  R('hyperframes','HyperFrames','heygen-com/hyperframes',113379,'agent',0,'Write HTML and CSS, get an MP4. Built for coding agents.','Screen recording a web page and losing frames.','Every frame drawn on its own and rendered with one command.','npx hyperframes init','Apache-2.0','Yes','Build a HyperFrames composition on black. A ball becomes the knob of a switch, flips it on, then the switch flattens into a timeline and the ball scrubs across it with a running timecode. 3 seconds, 1280x720, render to MP4.','html css mp4 interface promo'),
+  R('openmontage','OpenMontage','OpenMontageInc/OpenMontage',90855,'agent',1,'A full production run from a plain-language brief: script, shots, edit and sound.','Ten separate tools and a folder of loose files.','One agent takes the brief through to a finished cut.','git clone https://github.com/OpenMontageInc/OpenMontage','AGPL-3.0','Yes. Publish your source if you offer a changed version online.','Produce a 30-second sci-fi teaser: a radio dish in the snow at night, a control room waking up, a rocket launch, and a last card with the title. Keep it dark and slow, put one line of text between shots, and add a low score.','production film script teaser trailer'),
+  R('three','three.js','mrdoob/three.js',122544,'3d',0,'The base layer for 3D in a browser: camera, light and shadow.','A picture that cannot change its angle.','A live scene you can light, move and film.','npm i three','MIT','Yes','Build a three.js scene on near-black. An orange ball bounces on 1,600 dark pillars. Every landing sends a ripple through them that glows orange and fades. Tilt the camera from straight above to a low angle and back. 3 seconds.','3d webgl camera shadow browser'),
+  R('stickman','Stickman Video Director','doorlessai/stickman-video-director',13640,'agent',1,'Turns a script into an animated stickman story, scene by scene.','A voiceover over stock photos.','A drawn character, sets and shots that follow the script.','git clone https://github.com/doorlessai/stickman-video-director','MIT','Yes','Turn this script into a 45-second stickman video. A night-shift operator gets a call from a number that should not exist. Blue office, one warm lamp, slow zooms on the phone, captions at the bottom.\n\n[paste script]','story stickman youtube cartoon script',1),
+  R('postprocessing','postprocessing','pmndrs/postprocessing',3158,'3d',0,'Bloom, grain, depth of field and lens effects for three.js.','Hard, flat edges on every light.','Glow, colour fringes and grain, like light through a lens.','npm i postprocessing three','Zlib','Yes','Build a three.js scene with the postprocessing library on near-black. Nine thin neon rings in orange, white and blue spin around a glowing ball. Add strong bloom, colour fringing at the edges, light grain and a vignette. 3 seconds, looping.','bloom glow neon grain lens effects',1),
+  R('shotcraft','Video Shotcraft','Vincentwei1021/video-shotcraft',28835,'agent',1,'124 shot recipes for product promos, built on Remotion and still editable.','A slideshow of screenshots with fades.','Openers, camera moves and transitions taken from tested recipes.','npx skills add Vincentwei1021/video-shotcraft','Apache-2.0','Yes. Remotion’s own licence applies too.','Make a 15-second promo for my app from these three screenshots. Open with stacked glass panels turning in the dark, cut to one feature per shot with a slow camera push, and end on the name with the link under it.','promo product remotion saas launch'),
+  R('canvasui','Canvas UI','DavidHDev/canvas-ui',6094,'web',1,'Shader effects for real page elements: liquid, shatter, laser, particles.','An image that fades in.','An image that forms under a laser, scatters or breaks like glass.','npx shadcn@latest add @canvas-ui/liquid-react','MIT + Commons Clause','Yes, inside your product. Do not resell the components.','Add a Canvas UI effect to my hero image. It should form from bottom to top under a blue laser line when it enters the screen, then sit still. Turn the effect off for people who prefer reduced motion.','website effects shader react liquid'),
+  R('openmotion','OpenMotion','nexu-io/openmotion',20853,'agent',1,'Takes a reference video and rebuilds it as motion graphics you can edit.','Guessing how a video you like was made.','Its shots and timing rebuilt as layers, in your brand.','npx skills add nexu-io/openmotion --skill openmotion','Apache-2.0','Yes','Rebuild the attached reference as an editable title. Dark glass shards fly in, lock together around the words “Designed in glass”, hold for two seconds and break apart toward the camera. Use my brand colours in the reflections.','reference remake template brand glass'),
+  R('genesis','Genesis World','Genesis-Embodied-AI/genesis-world',30535,'phys',1,'Physics for jelly, sand, cloth and liquid in one Python simulator.','Keyframes that fake weight.','Materials that fall, pour and squash by themselves.','pip install genesis-world','Apache-2.0','Yes','Use Genesis World to drop a rubber duck onto a block of blue jelly, in slow motion, from a low camera. Record the simulation, then render it on a dark floor with one soft light. 4 seconds.','physics simulation sand water jelly cloth'),
+  R('gsap','GSAP','greensock/GSAP',32972,'web',0,'Timelines and staggers that run across hundreds of elements.','Everything moves at once.','A wave that rolls through the layout and leads the eye.','npm i gsap','Standard no-charge licence','Yes, except in a no-code animation builder that competes with Webflow.','Build a GSAP scene on black. A ball bursts into a grid of orange dots. A wave rolls out from the centre and turns the dots into white tiles, then everything falls back into the ball. Use stagger with grid and from: "center".','timeline stagger website animation interface'),
+  R('lygia','LYGIA','patriciogonzalezvivo/lygia',3661,'3d',0,'A shader library: noise, distance fields, palettes and lighting.','A plain coloured circle.','Liquid drops that merge, split and catch the light.','git clone https://github.com/patriciogonzalezvivo/lygia','Prosperity','No. Noncommercial, with a 30-day trial for paid work.','Write a fragment shader with LYGIA on near-black. One ball pours into eight drops that merge and split with opUnion, lit from their own distance field, with a marbled orange and pink palette. Faint grey rings spread behind them.','shader glsl liquid noise marble'),
+  R('explainer','Explainer Video','doorlessai/explainer-video',6159,'agent',1,'Explainer looks in Three.js and Canvas: cutaways, maps, 3D rooms.','A talking head and bullet points.','A machine cut open, a map with routes, a room you move through.','npx skills add doorlessai/explainer-video','MIT','Yes','Make a 40-second explainer on how a hydraulic jack lifts a car. Cut the jack open in 3D, colour the oil, show the pressure moving from the small piston to the big one, and label each part as the camera reaches it.','explainer youtube education map cutaway 3d',1),
+  R('huashu','Huashu Art Motion','alchaincyf/huashu-art-motion',9052,'agent',1,'35 art styles, from Egyptian murals to Monet, set in motion with code.','A still picture with a slow zoom.','A painting whose figures walk, swim and grow.','npx skills add alchaincyf/huashu-art-motion','MIT','Yes','Animate a 10-second walk through art history. One small character starts in an Egyptian mural, steps across the frame edge into a Greek vase, and ends on a bridge in an impressionist garden. Each world keeps its own brushwork.','art painting style history illustration',1),
+  R('brag','Brag','latent-spaces/brag',24817,'agent',1,'Point it at a finished project and it makes the launch video.','A repo link and a screenshot.','A 20-second film with a story, made from the project itself.','npx skills add https://github.com/latent-spaces/brag --skill brag','MIT','Yes','/brag Make a 20-second launch video for this repo. Open with the problem in one line, show the product doing its main job, and close on the name and the install command. Dry humour, no buzzwords.','launch video repo promo github'),
+  R('pixi','PixiJS','pixijs/pixijs',49308,'web',0,'Thousands of moving sprites at full speed in a browser.','A few dozen dots before the page slows down.','9,000 particles, each on its own path.','npm i pixi.js','MIT','Yes','Build a PixiJS scene with 9,000 particles packed into a ball on black. They drift out into a three-armed spiral galaxy in orange, cream and blue, turn once, and fly home on staggered schedules. Use ParticleContainer.','particles 2d webgl galaxy sprites'),
+  R('remotion','Remotion','remotion-dev/remotion',81333,'agent',0,'Video as React components, good for templates fed by data.','Editing the same video by hand for every customer.','One template, any number of versions.','npm i remotion @remotion/cli react react-dom','Remotion licence','Free up to 3 employees. Larger companies buy a licence.','Build a Remotion composition on black. The camera starts on a ball and pulls back: the ball is the first “o” in “motion”. White letters spring in from below and widen as a wave using a variable font, then leave as the camera pushes back in.','react video data template type'),
+  R('openfilm','OpenFilm','openfilm/openfilm',11240,'agent',1,'Turns a coding agent into a video agent, with editors to change the result.','Prompting a video model and hoping for the right angle.','Camera moves you choose: orbit, bullet time, drone.','npx skills add openfilm/openfilm','MIT','Yes','Plan a 12-second shot of a runner between white columns. Start with a slow orbit, freeze into bullet time as they jump, then follow through the columns like a drone. Give me the shot list first, then build it.','camera moves ai video editor cinema'),
+  R('tone','Tone.js','Tonejs/Tone.js',15150,'phys',0,'Synths, sequencing and effects, rendered to a sound file by code.','A stock track that ignores the cuts.','A beat written to your timeline, with a hit on every cut.','npm i tone','MIT','Yes','Write a 12-second soundtrack with Tone.js at 120 bpm for this cut list: 0, 2, 4, 7, 10. Kick, bass and a short lead, a soft riser before each cut and a clean hit on it. Render it with Tone.Offline and save a WAV.','music sound audio synth beat'),
+  R('threeui','ThreeUI','MengTo/threeui',7900,'web',1,'3D interface blocks you can preview, tune and paste into a site.','A flat row of cards.','A carousel with depth that turns as you scroll.','npm install @designcodeio/threeui','MIT','Yes','Add a ThreeUI character carousel to my team page. Dark background, seven portraits on a curve, the middle one in focus, and drag or arrow keys to turn it. Keep it smooth on a phone.','interface carousel react website 3d'),
+  R('manim','Manim','ManimCommunity/manim',44848,'phys',0,'Maths and diagrams where one shape turns into the next.','A formula on a slide.','The formula drawn as it happens.','pip install manim','MIT','Yes','Build a Manim scene on near-black. A ball shrinks onto a circle and goes round three times while its height is traced to the right as a sine wave, with a dashed line linking the two. Then clear up and grow the ball back.','math diagram education python explainer'),
+  R('anime','Anime.js','juliangarnier/anime',76459,'web',0,'SVG strokes that draw themselves, with a small, readable timeline.','A logo that pops in.','A logo that draws itself, line by line.','npm i animejs','MIT','Yes','Build an Anime.js scene on black. A ball shrinks to a core and eleven rings draw themselves around it one after another while small moons orbit. Unwind the strokes and bring the ball back. Use createDrawable and stagger.','svg line logo drawing website'),
+  R('maxx','Motionmaxxing','Tejashmakwana/motionmaxxing',2403,'agent',1,'A skill that critiques stiff agent animation and reworks its timing.','Equal timing and fades on everything.','Overshoot, contrast and rests, placed on purpose.','git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing','Apache-2.0','Yes','Use motionmaxxing on the video in this folder. List what feels stiff, with timestamps, then fix the easing, the overlap between moves and the pauses. Keep the design and the length. Show me before and after side by side.','timing easing polish critique type'),
+];
+const by = Object.fromEntries(repos.map((r) => [r.id, r])), k = (n) => (n / 1000).toFixed(1).replace('.0', '') + 'K';
+const link = (r) => 'https://github.com/' + r.repo, when = (r) => ({ 10: 'Oct', 11: 'Nov', 12: 'Dec' })[DAY[r.id].slice(0, 2)] + ' ' + +DAY[r.id].slice(3), kind = (r) => KIND[r.id] || 'JavaScript library';
+const pay = (r) => r.paid.startsWith('No') ? ['no', 'Not for paid work'] : /^Yes(\.|$)/.test(r.paid) && !/Publish|resell/.test(r.paid) ? ['', 'Fine for paid work'] : ['ask', 'Paid work: check terms'];
+const local = (() => { const b = {}; return (id) => b[id] ??= fetch(`clips/${id}.mp4`).then((r) => r.blob()).then((x) => URL.createObjectURL(x)); })();
+const copy = async (b, text) => { const l = b.dataset.l ??= b.textContent; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } clearTimeout(b.tm); b.tm = setTimeout(() => { b.textContent = b.dataset.l; }, 1500); };
+const newVideo = () => Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true });
+let held = calm; const H = new Float32Array(48);
+
+// ---------- the scanner. One shader reads the film four ways: 0 frame, 1 shape, 2 light, 3 movement, 4 timing
+const HEAD = 'precision highp float;varying vec2 p;', VERT = 'attribute vec2 a;varying vec2 p;void main(){p=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+const KEEP = HEAD + `uniform sampler2D A,S;void main(){float y=dot(texture2D(A,p).rgb,vec3(.3,.59,.11));vec4 o=texture2D(S,p);float d=max(0.,abs(y-o.r)*5.5-.12);gl_FragColor=vec4(y,max(o.g*.88-.004,d),0.,1.);}`;
+const SHOW = HEAD + `uniform sampler2D A,B,S;uniform vec2 R,V;uniform int K;uniform float D,T,band,bw,wipe,r1,r2,split,mode,e[6],o[5],H[48];
+vec2 fit(vec2 q){float a=R.x/R.y,v=V.x/V.y;q-=.5;if(a>v)q.y*=v/a;else q.x*=a/v;return q+.5;}
+float Y(vec2 u){return dot(texture2D(A,u).rgb,vec3(.3,.59,.11));}
+vec3 heat(float x){x=clamp(x,0.,1.);vec3 c=mix(vec3(.01,.008,.02),vec3(.17,.04,.37),smoothstep(0.,.2,x));c=mix(c,vec3(.55,.11,.5),smoothstep(.2,.4,x));c=mix(c,vec3(.91,.33,.17),smoothstep(.4,.6,x));c=mix(c,vec3(1.,.71,.18),smoothstep(.6,.8,x));return mix(c,vec3(1.,.96,.82),smoothstep(.8,1.,x));}
+float edge(vec2 u){vec2 t=1.4/V;float a=Y(u+vec2(t.x,0.))-Y(u-vec2(t.x,0.)),b=Y(u+vec2(0.,t.y))-Y(u-vec2(0.,t.y));return smoothstep(.035,.22,length(vec2(a,b)));}
+vec3 bulbs(vec2 q){float g=9.*D;vec2 f=q*R,c=(floor(f/g)+.5)*g;float v=Y(fit(c/R));float m=smoothstep(.5,-.5,length(f-c)-(.6*D+v*g*.47));return m*(v>.7?vec3(1.,.96,.82):v>.42?vec3(1.,.71,.18):vec3(.8,.33,.16));}
+vec3 xray(vec2 q){vec2 u=fit(q);vec2 g=abs(fract(q*R/(46.*D))-.5);float grid=step(.488,max(g.x,g.y))*.11;return heat(texture2D(S,u).g*.95)*.9+edge(u)*vec3(.92,.95,1.)*.85+grid+Y(u)*vec3(.03,.045,.08);}
+vec3 read(float m,vec2 q,float lx){vec2 u=fit(q);if(m<.5)return texture2D(A,u).rgb;if(m<1.5)return vec3(edge(u))+Y(u)*.06;if(m<2.5)return bulbs(q);if(m<3.5)return heat(texture2D(S,u).g*1.05)+edge(u)*.1;
+ float i=floor(lx*48.),h=0.;for(int n=0;n<48;n++)if(abs(float(n)-i)<.5)h=H[n];float f=fract(lx*48.);float on=step(.18,f)*step(f,.82)*step(q.y,.05+h*.82);float l=step(fract(q.y*8.),.012)*.16;return on*heat(.3+h*.7)+l;}
+void main(){vec3 c;
+ if(K==0){float x=p.x;float d=(x-band)/bw;vec2 q=p;if(abs(d)<1.)q.x+=sin(d*3.1416)*.012;vec2 u=fit(q);c=texture2D(A,u).rgb;if(wipe>0.&&x<wipe)c=texture2D(B,u).rgb;
+  vec3 xr=mode>2.5?xray(q):read(mode,q,0.);if(abs(d)<1.)c=xr;if(x>r2)c=xr;if(x>r1)c=vec3(0.);
+  float w=1.6*D/R.x;float ln=exp(-abs(abs(x-band)-bw)/w)+exp(-abs(abs(x-band)-bw)/(w*14.))*.35;if(r1<1.2)ln+=exp(-abs(x-r1)/w)+exp(-abs(x-r1)/(w*20.))*.5;if(r2<1.2&&r2>-.1)ln+=exp(-abs(x-r2)/w)+exp(-abs(x-r2)/(w*20.))*.5;c+=ln*vec3(1.,.48,.24);}
+ else if(K==1){c=vec3(0.);for(int i=0;i<5;i++){float a=e[i],b=e[i+1],g=2.5*D/R.x;if(p.x>=a+g&&p.x<b-g){vec2 q=vec2(p.x,p.y-o[i]);if(q.y>.0&&q.y<1.)c=read(float(i),vec2(.5+p.x-(a+b)*.5,q.y),(p.x-a)/(b-a));}}}
+ else{float x=split;c=p.x<x?texture2D(A,fit(p)).rgb:read(mode,p,p.x);float w=1.6*D/R.x;c+=(exp(-abs(p.x-x)/w)+exp(-abs(p.x-x)/(w*12.))*.4)*vec3(1.,.48,.24);float r=length((p-vec2(x,.5))*R)/D;c=mix(c,vec3(1.),smoothstep(17.,16.,r));vec2 t=(p-vec2(x,.5))*R/D;if(abs(t.y)<5.&&abs(abs(t.x)-4.)<1.)c=vec3(0.);}
+ gl_FragColor=vec4(c,1.);}`;
+class Scanner {
+  constructor(cv, kind) {
+    const g = this.g = cv.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true }); this.cv = cv; this.kind = kind; if (!g) throw 0;
+    const prog = (fs) => { const P = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, fs]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(h)); g.attachShader(P, h); } g.bindAttribLocation(P, 0, 'a'); g.linkProgram(P); return P; };
+    this.keep = prog(KEEP); this.show = prog(SHOW); this.loc = {};
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true);
+    const tex = (w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [a, b] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, a, b); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); return t; };
+    this.A = tex(1, 1); this.B = tex(1, 1); this.fb = [0, 1].map(() => { const t = tex(320, 180), f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); return { t, f }; }); this.px = new Uint8Array(320 * 180 * 4); this.last = -1;
+  }
+  u(n) { return this.loc[n] ??= this.g.getUniformLocation(this.show, n); }
+  load(t, v) { const g = this.g; g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v); }
+  draw(v, set, v2) {
+    const g = this.g, cv = this.cv; if (v.readyState < 2) return false;
+    const D = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * D), h = Math.round(cv.clientHeight * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    if (v.currentTime !== this.last) { this.last = v.currentTime; this.load(this.A, v); this.fb.reverse(); g.useProgram(this.keep); g.bindFramebuffer(g.FRAMEBUFFER, this.fb[0].f); g.viewport(0, 0, 320, 180); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, this.fb[1].t); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.A); g.uniform1i(g.getUniformLocation(this.keep, 'S'), 1); g.drawArrays(g.TRIANGLES, 0, 3); }
+    if (v2 && v2.readyState >= 2) this.load(this.B, v2);
+    g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, w, h); g.useProgram(this.show);
+    [this.A, this.fb[0].t, this.B].forEach((t, i) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); }); g.activeTexture(g.TEXTURE0);
+    g.uniform1i(this.u('A'), 0); g.uniform1i(this.u('S'), 1); g.uniform1i(this.u('B'), 2); g.uniform1i(this.u('K'), this.kind); g.uniform2f(this.u('R'), w, h); g.uniform2f(this.u('V'), v.videoWidth, v.videoHeight); g.uniform1f(this.u('D'), D);
+    for (const n in set) { const x = set[n]; typeof x === 'number' ? g.uniform1f(this.u(n), x) : g.uniform1fv(this.u(n + '[0]'), x); }
+    g.drawArrays(g.TRIANGLES, 0, 3); return true;
+  }
+  stats() { const g = this.g, d = this.px; g.bindFramebuffer(g.FRAMEBUFFER, this.fb[0].f); g.readPixels(0, 0, 320, 180, g.RGBA, g.UNSIGNED_BYTE, d); let l = 0, m = 0, e = 0, a = 0, n = 0; for (let i = 0; i < d.length - 1300; i += 28) { n++; l += d[i]; a += d[i + 1]; if (d[i + 1] > 45) m++; if (Math.abs(d[i + 4] - d[i]) + Math.abs(d[i + 1280] - d[i]) > 26) e++; } return { light: l / n / 2.55, move: m / n * 100, edge: e / n * 100, force: a / n / 255 }; }
+}
+const make = (id, kind) => { try { return new Scanner($(id), kind); } catch (e) { console.warn(e); $(id).hidden = true; return null; } };
+const clock = () => performance.now() / 1000, ease = (u) => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2, near = (a, b, s) => a + (b - a) * s;
+
+// ---------- player: every repo's clip, one scanner
+const order = 'lemo blender openmontage three stickman postprocessing hyperframes explainer lygia shotcraft canvasui huashu openmotion pixi genesis threeui gsap remotion openfilm tone brag manim anime maxx'.split(' ');
+const S0 = make('#gl0', 0), stage = $('#stage'), strip = $('#strip'); let pair = [newVideo(), newVideo()], fi = 0, since = 0, born = 0, wipeAt = 0, band = .5, aim = null, seen = true, loading = false, queued = -1, look = 3;
+strip.innerHTML = order.map((id, i) => `<button data-i="${i}" style="--i:${i};background-image:url(clips/${id}.jpg)" aria-label="${by[id].name}" title="${by[id].name}"></button>`).join('');
+const mark = () => { const r = by[order[fi]]; [...strip.children].forEach((b, i) => { b.setAttribute('aria-pressed', i === fi); b.style.setProperty('--t', '0%'); }); if (innerWidth < 761) strip.scrollTo({ left: strip.children[fi].offsetLeft - strip.offsetLeft - 90, behavior: 'smooth' });
+  $('#num').textContent = String(fi + 1).padStart(2, '0') + '/24'; document.documentElement.style.setProperty('--g', M[r.id][2]);
+  $('#nowa').innerHTML = `<div><h3>${r.name}<span>★ ${k(r.stars)}</span><small>${kind(r)}, ${esc(r.licence)}, updated ${when(r)}</small></h3><p>${esc(r.what)} ${pay(r)[1]}. ${r.src ? 'Clip from the repo.' : 'Our render.'}</p></div>`; };
+const src = async (v, id) => { try { v.src = await local(id); } catch { v.src = `clips/${id}.mp4`; } if (!held) v.play().catch(() => {}); };
+const go = async (i) => { if (i === fi && !loading) return; if (loading || wipeAt) { queued = i; return; } loading = true; await src(pair[1], order[i]); if (pair[1].readyState < 2) await new Promise((r) => { pair[1].onloadeddata = r; setTimeout(r, 2500); }); loading = false; fi = i; mark(); wipeAt = since = clock(); };
+strip.onclick = (e) => { if (e.target.dataset.i) go(+e.target.dataset.i); };
+stage.onpointermove = (e) => { const b = stage.getBoundingClientRect(); aim = (e.clientX - b.left) / b.width; }; stage.onpointerleave = () => { aim = null; };
+$('#see').onclick = (e) => { if (!e.target.dataset.m) return; look = +e.target.dataset.m; for (const b of $('#see').children) b.setAttribute('aria-pressed', b === e.target); };
+$('#n1').onclick = () => show(order[fi]); $('#n2').onclick = (e) => copy(e.target, link(by[order[fi]])); $('#n3').onclick = (e) => copy(e.target, by[order[fi]].install);
+src(pair[0], order[0]).then(() => { if (calm) pair[0].currentTime = 3; }); mark();
+const drawHero = () => {
+  const t = clock(); if (pair[0].readyState >= 2 && !born) born = since = t;
+  let wipe = -1; if (wipeAt) { const u = Math.min(1, (t - wipeAt) / (calm ? .01 : 1.1)); wipe = ease(u) * 1.25; band = wipe; if (u >= 1) { pair.reverse(); pair[1].pause(); if (S0) S0.last = -1; wipeAt = 0; wipe = -1; band = 1.25; if (queued >= 0) { const q = queued; queued = -1; go(q); } } }
+  else band = near(band, aim ?? .5 + .4 * Math.sin((t - born) * .6 + 1.6), aim === null ? .035 : .15);
+  const a = t - born, r1 = calm ? 2 : ease(Math.min(1, a / 1.1)) * 1.3, r2 = calm ? 2 : ease(Math.min(1, Math.max(0, (a - .7) / 1.2))) * 1.35 - .05;
+  if (S0) S0.draw(pair[0], { band: a < 1.8 && !calm ? -9 : band, bw: Math.max(.085, 62 / stage.clientWidth), wipe, r1, r2, mode: look, H }, wipe > 0 ? pair[1] : null);
+  const c = pair[wipeAt ? 1 : 0].currentTime || 0; $('#tc').textContent = `00:${String(Math.floor(c)).padStart(2, '0')}:${String(Math.floor(c % 1 * 30)).padStart(2, '0')}`;
+  const q = Math.min(1, (t - since) / 7); if (!held && !calm && born) { strip.children[fi].style.setProperty('--t', q * 100 + '%'); if (q >= 1 && aim === null) go((fi + 1) % 24); }
+};
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (held) return; seen ? pair[0].play().catch(() => {}) : pair[0].pause(); }).observe(stage);
+
+// ---------- jobs
+const jobs = [['A whole video from a brief', 'Describe it, get a finished cut.', 'openmontage lemo hyperframes remotion'], ['Launch and product promos', 'For apps, repos and sites.', 'shotcraft openmotion brag maxx'], ['Stories and explainers', 'Characters, cutaways, diagrams.', 'stickman explainer huashu manim'], ['3D, camera and physics', 'Depth, real light, things with weight.', 'blender three genesis openfilm'], ['Light, glow and liquid', 'Shader looks for a hero shot.', 'postprocessing lygia pixi canvasui'], ['Type, interface and sound', 'Small moves that land on the beat.', 'gsap tone threeui anime']];
+const hue = (v) => { const s = [[8, 6, 20], [43, 10, 94], [140, 29, 127], [232, 83, 43], [255, 181, 46], [255, 246, 208]], x = v * 5, i = Math.min(4, Math.floor(x)), f = x - i; return s[i].map((c, n) => Math.round(c + (s[i + 1][n] - c) * f)).join(','); };
+const beat = (id) => [...M[id][1]].map((c) => `<i style="height:${8 + c * 10}%;background:rgb(${hue(.18 + c * .088)})"></i>`).join('') + '<b></b>';
+$('#jobs').innerHTML = jobs.map(([n, d, ids], j) => `<div class="job"><header><h3 class="sc" data-t="${n}"><span>${n}</span></h3><p>${d}</p></header><div class="reel">${ids.split(' ').map((id, i) => { const r = by[id], p = pay(r); return `<article class="t${i === j % 4 ? ' open' : ''}" data-id="${id}"><video src="clips/${id}.mp4" poster="clips/${id}.jpg" muted loop playsinline preload="none"></video><span class="tag ${p[0]}">${p[1]}</span><div class="beat">${beat(id)}</div><div class="nm"><h4>${r.name}</h4><span>★ ${k(r.stars)}</span></div><div class="inf"><div><p>${esc(r.what)}</p><small>${kind(r)}, ${esc(r.licence)}. Updated ${when(r)}. ${r.src ? 'Clip from the repo' : 'Our render'}.</small></div><div class="do"><button class="b on" data-a="open">See it</button><button class="b" data-a="link">Copy link</button><button class="b" data-a="install">Copy install</button></div></div></article>`; }).join('')}</div></div>`).join('');
+const tiles = [...document.querySelectorAll('.t')], vids = tiles.map((t) => t.querySelector('video')), pins = tiles.map((t) => t.querySelector('.beat b')), vis = new Set();
+const widen = (t) => { if (t.classList.contains('open')) return; for (const x of t.parentNode.children) x.classList.toggle('open', x === t); run(); };
+const run = () => tiles.forEach((t, i) => { const on = !held && vis.has(t.parentNode) && (t.classList.contains('open') || innerWidth > 1100); on ? vids[i].play().catch(() => {}) : vids[i].pause(); });
+tiles.forEach((t) => { t.onpointerenter = (e) => { if (e.pointerType === 'mouse') widen(t); }; t.onclick = (e) => { const a = e.target.dataset.a, r = by[t.dataset.id]; if (a === 'link') return copy(e.target, link(r)); if (a === 'install') return copy(e.target, r.install); if (!t.classList.contains('open')) return widen(t); show(r.id); }; });
+const reelEye = new IntersectionObserver((es) => { es.forEach((e) => { e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); if (e.intersectionRatio > .12) e.target.classList.add('in'); }); run(); }, { threshold: [0, .15] }); document.querySelectorAll('.reel').forEach((r) => reelEye.observe(r));
+const headEye = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); headEye.unobserve(e.target); } }), { rootMargin: '0px 0px -12%' }); document.querySelectorAll('.sc').forEach((h) => headEye.observe(h));
+
+// ---------- five readings
+const reads = [['Frame', 'What everyone sees', 'lemo openmontage'], ['Shape', 'The edges that hold it', 'blender three'], ['Light', 'Where it glows', 'postprocessing lygia'], ['Movement', 'What changed since the last frame', 'gsap genesis'], ['Timing', 'When it is busy, when it rests', 'maxx tone']];
+$('#legend').innerHTML = reads.map(([n, d, ids], i) => `<li data-i="${i}"><h3>${n}</h3><em></em><p>${d}</p><div>${ids.split(' ').map((x) => `<button data-id="${x}">${by[x].name}</button>`).join('')}</div></li>`).join('');
+const S1 = make('#gl1', 1), wall = $('#wall'), wv = newVideo(), legend = [...$('#legend').children], ems = legend.map((l) => l.querySelector('em')); let wide = [1, 1, 1, 1, 1], pick = -1, wallOn = false, wallGot = false, wn = 0;
+wall.onpointermove = (e) => { const b = wall.getBoundingClientRect(), x = (e.clientX - b.left) / b.width; let a = 0; const s = wide.reduce((p, c) => p + c); for (let i = 0; i < 5; i++) { a += wide[i] / s; if (x < a) { pick = i; break; } } }; wall.onpointerleave = () => { pick = -1; };
+$('#legend').onpointerover = (e) => { const l = e.target.closest('li'); if (l) pick = +l.dataset.i; }; $('#legend').onpointerleave = () => { pick = -1; }; $('#legend').onclick = (e) => { if (e.target.dataset.id) show(e.target.dataset.id); };
+new IntersectionObserver(([e]) => { wallOn = e.isIntersecting; if (wallOn && !wallGot) { wallGot = true; src(wv, 'island').then(() => { if (calm) wv.currentTime = 4; }); } if (wallOn && !held) wv.play().catch(() => {}); else wv.pause(); }, { rootMargin: '200px' }).observe(wall);
+const drawWall = () => {
+  if (!S1) return; const auto = pick < 0 && !calm ? Math.floor(clock() / 2.6) % 5 : pick;
+  wide = wide.map((w, i) => near(w, i === auto ? 2.7 : 1, .07)); const s = wide.reduce((a, b) => a + b), e = [0]; wide.forEach((w) => e.push(e[e.length - 1] + w / s));
+  const b = wall.getBoundingClientRect(), c = calm ? 0 : Math.max(-1, Math.min(1, (b.top + b.height / 2 - innerHeight / 2) / innerHeight)), apart = Math.sign(c) * Math.max(0, Math.abs(c) - .16);
+  if (!S1.draw(wv, { e, o: [.5, -.34, .62, -.5, .4].map((x) => x * apart), H })) return;
+  legend.forEach((l, i) => l.classList.toggle('on', i === auto)); if (innerWidth > 700) $('#legend').style.setProperty('--c', wide.map((w) => w.toFixed(3) + 'fr').join(' '));
+  if (++wn % 5 === 0 && !wv.paused || wn === 5) { const z = S1.stats(); H.copyWithin(0, 1); H[47] = Math.min(1, z.force * 4.2); ems[0].textContent = wv.currentTime.toFixed(1) + ' s'; ems[1].textContent = z.edge.toFixed(0) + '% edges'; ems[2].textContent = z.light.toFixed(0) + '% lit'; ems[3].textContent = z.move.toFixed(0) + '% moving'; ems[4].textContent = H[47] < .2 ? 'resting' : H[47] < .55 ? 'busy' : 'a hit'; }
+};
+
+// ---------- viewer
+const dlg = $('#dlg'), S2 = make('#gl2', 2), mv = newVideo(), view = $('#view'); let open = null, mode = 3, split = .55, target = .55;
+const hints = { 3: 'Hot colours moved most since the last frame.', 1: 'White lines are the edges the eye follows.', 2: 'Bigger bulbs mean brighter parts.' };
+const setX = (p) => { target = Math.max(0, Math.min(1, p)); view.setAttribute('aria-valuenow', Math.round(target * 100)); };
+async function show(id) {
+  const r = by[id]; open = id; $('#mt').textContent = r.name; $('#md').textContent = r.what; $('#wo').textContent = r.wo; $('#wi').textContent = r.wi; $('#mp').textContent = r.prompt; $('#gh').href = link(r); $('#mhint').textContent = hints[mode]; $('#mbeat').innerHTML = beat(id); lockUI();
+  $('#mf').innerHTML = [['Repo', esc(r.repo)], ['Stars', r.stars.toLocaleString('en-US')], ['Updated', when(r) + ', 2026'], ['Install', `<code>${esc(r.install).replace('\n', '<br>')}</code>`], ['Licence', esc(r.licence)], ['Paid work', esc(r.paid)], ['Clip', (r.src ? 'From the repo, ' : 'Our render, ') + M[id][0].toFixed(1) + ' s']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  if (!dlg.open) { pair[0].pause(); dlg.showModal(); } dlg.scrollTop = 0; split = calm ? .55 : 1; setX(.55); if (S2) S2.last = -1;
+  const u = await local(id).catch(() => `clips/${id}.mp4`); if (open === id) { mv.src = u; if (!calm) mv.play().catch(() => {}); else mv.currentTime = 1; }
+}
+const drag = (e) => { const b = $('#gl2').getBoundingClientRect(); setX((e.clientX - b.left) / b.width); };
+view.onpointerdown = (e) => { view.setPointerCapture(e.pointerId); drag(e); }; view.onpointermove = (e) => { if (view.hasPointerCapture(e.pointerId)) drag(e); };
+view.onkeydown = (e) => { const d = { ArrowLeft: -.05, ArrowRight: .05 }[e.key]; if (d) { e.preventDefault(); setX(target + d); } };
+$('#modes').onclick = (e) => { if (!e.target.dataset.m) return; mode = +e.target.dataset.m; for (const b of $('#modes').querySelectorAll('button')) b.setAttribute('aria-pressed', b === e.target); $('#mhint').textContent = hints[mode]; };
+const step = (d) => show(order[(order.indexOf(open) + d + 24) % 24]);
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#shut').onclick = () => dlg.close(); dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+dlg.addEventListener('close', () => { mv.pause(); if (seen && !held) pair[0].play().catch(() => {}); });
+$('#ci').onclick = (e) => copy(e.target, by[open].install); $('#cl').onclick = (e) => copy(e.target, link(by[open]));
+$('#cp').onclick = (e) => { if (!locked) return copy(e.target, by[open].prompt); dlg.close(); drawer('prompts'); };
+function lockUI() { $('#mp').classList.toggle('shut', locked); $('#cp').textContent = $('#cp').dataset.l = locked ? 'Reveal the prompt' : 'Copy prompt'; }
+
+// ---------- skill
+const film = $('#film'), real = $('#real'), every = () => repos.map((r) => `## ${r.name} (${link(r)})\n${r.prompt}`).join('\n\n'); let fm = .12, fAim = null, prompts = false;
+fetch('skill.txt').then((r) => r.text()).then((t) => { real.textContent = t; $('#bars').innerHTML = t.slice(0, 2600).split('\n').map((l) => l ? `<span>${esc(l)}</span>` : '').join('\n'); }).catch(() => { real.textContent = 'The skill did not load. Reload the page.'; });
+$('#plist').innerHTML = repos.map((r) => `<div><strong>${r.name}</strong><p>${esc(r.prompt)}</p><button class="b" data-id="${r.id}">Copy</button></div>`).join(''); $('#plist').onclick = (e) => { if (e.target.dataset.id) copy(e.target, by[e.target.dataset.id].prompt); };
+film.onpointermove = (e) => { const b = film.getBoundingClientRect(); fAim = (e.clientX - b.left) / b.width; }; film.onpointerleave = () => { fAim = null; };
+const drawFilm = () => { fm = near(fm, fAim ?? .5 + .4 * Math.sin(clock() * .7), .06); film.style.setProperty('--m', (fm * 100).toFixed(2) + '%'); };
+const ME = 'x.com/defileo', askFor = () => { $('#msg').innerHTML = `<a href="${POST || 'https://' + ME}">Open the post</a>, tap Share, then Copy link, and paste it here. No email and no sign-up.`; }; askFor();
+const good = (v) => { const m = v.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w+)\/status\/(\d+)/i); return !!m && (POST ? m[2] === (POST.match(/status\/(\d+)/) || [])[1] : m[1].toLowerCase() === 'defileo'); };
+const free = () => { locked = false; film.classList.add('free'); $('#gate').hidden = true; $('#got').hidden = false; lockUI(); pane(); };
+const tryIt = () => { const v = $('#url').value; if (good(v)) { try { localStorage.setItem('xray-open', '1'); } catch { } return free(); } $('#ask').classList.remove('shake'); void $('#ask').offsetWidth; $('#ask').classList.add('shake'); $('#msg').innerHTML = `<b>${v.trim() ? 'That is not a link to a post by @defileo.' : 'Paste the post link first.'}</b> <a href="${POST || 'https://' + ME}">Open the post</a> and copy its link.`; };
+$('#gate').onsubmit = (e) => { e.preventDefault(); tryIt(); }; $('#url').addEventListener('paste', () => setTimeout(() => { if (good($('#url').value)) tryIt(); }));
+$('#paste').onclick = async () => { try { $('#url').value = await navigator.clipboard.readText(); tryIt(); } catch { $('#url').focus(); $('#msg').innerHTML = '<b>Press Ctrl+V or ⌘V.</b> Your browser keeps the clipboard private here.'; } };
+$('#c1').onclick = (e) => copy(e.target, real.textContent); $('#c2').onclick = (e) => copy(e.target, every());
+$('#c3').onclick = (e) => copy(e.currentTarget.firstChild, '.claude/skills/motion-xray/SKILL.md');
+const add = $('#add'), drawer = (what) => { prompts = what === 'prompts'; if (!add.open) { pair[0].pause(); add.showModal(); } pane(); if (locked) setTimeout(() => $('#url').focus(), 350); };
+const pane = () => { for (const b of $('#seg').children) b.setAttribute('aria-pressed', (b.dataset.o === 'prompts') === prompts); $('#plist').hidden = locked || !prompts; real.hidden = !locked && prompts; };
+document.querySelectorAll('[data-o]').forEach((b) => { b.onclick = () => drawer(b.dataset.o); }); $('#addx').onclick = () => add.close(); add.onclick = (e) => { if (e.target === add) add.close(); };
+add.addEventListener('close', () => { if (seen && !held) pair[0].play().catch(() => {}); });
+$('#links0').onclick = (e) => copy(e.target, repos.map((r) => `${r.name}: ${link(r)}`).join('\n'));
+try { if (localStorage.getItem('xray-open')) free(); } catch { }
+
+// ---------- terminal types itself once
+const tty = [...document.querySelectorAll('.tty code')], full = () => tty.forEach((c) => { c.textContent = c.dataset.c; c.parentNode.classList.remove('cur'); });
+if (calm) full(); else { const eye = new IntersectionObserver(async ([e]) => { if (!e.isIntersecting) return; eye.disconnect(); for (const c of tty) { c.parentNode.classList.add('cur'); for (let i = 1; i <= c.dataset.c.length; i++) { c.textContent = c.dataset.c.slice(0, i); await new Promise((r) => setTimeout(r, 24)); } await new Promise((r) => setTimeout(r, 260)); if (c !== tty[2]) c.parentNode.classList.remove('cur'); } }, { threshold: .4 }); eye.observe($('.tty')); }
+document.querySelectorAll('.tty button').forEach((b) => { b.onclick = () => copy(b.querySelector('em'), b.querySelector('code').dataset.c); });
+
+// ---------- table
+const cols = [['Repo', (r) => r.name.toLowerCase()], ['Stars', (r) => -r.stars], ['Updated', (r) => -DAY[r.id].replace('-', '')], ['What it is', kind], ['Licence', (r) => r.licence], ['Paid work', (r) => pay(r)[0]]]; let col = 1, flip = 1;
+const table = () => { const q = $('#q').value.trim().toLowerCase().split(/\s+/), key = cols[col][1], list = repos.filter((r) => q.every((w) => `${r.name} ${r.repo} ${r.what} ${r.keys} ${r.licence} ${kind(r)}`.toLowerCase().includes(w))).sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : b.stars - a.stars) * flip; });
+  $('#heads').innerHTML = cols.map(([n], i) => `<th${i === col ? ` aria-sort="${(i === 1 || i === 2) === (flip === 1) ? 'descending' : 'ascending'}"` : ''}><button data-i="${i}">${n}</button></th>`).join('') + '<th></th>';
+  $('#rows').innerHTML = list.map((r) => `<tr data-id="${r.id}"><td><button class="n">${r.name}</button></td><td>${r.stars.toLocaleString('en-US')}</td><td>${when(r)}</td><td>${kind(r)}</td><td>${esc(r.licence)}</td><td>${esc(r.paid)}</td><td><button class="b">Copy link</button></td></tr>`).join(''); $('#none').hidden = !!list.length; };
+$('#heads').onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; flip = +i === col ? -flip : 1; col = +i; table(); }; $('#q').oninput = table; table();
+const peek = $('#peek'), pv = peek.firstChild; let px = 0, py = 0, tx = 0, ty = 0;
+$('#rows').onclick = (e) => { const id = e.target.closest('tr')?.dataset.id; if (!id) return; if (e.target.classList.contains('b')) copy(e.target, link(by[id])); else if (e.target.classList.contains('n')) show(id); };
+$('#rows').onpointermove = (e) => { const id = e.target.closest('tr')?.dataset.id; if (!id || e.pointerType !== 'mouse') return; tx = Math.min(innerWidth - 306, e.clientX + 26); ty = Math.min(innerHeight - 180, Math.max(10, e.clientY - 84)); if (peek.dataset.id !== id) { peek.dataset.id = id; pv.poster = `clips/${id}.jpg`; pv.src = `clips/${id}.mp4`; if (!held) pv.play().catch(() => {}); } if (!peek.classList.contains('on')) { px = tx; py = ty; peek.classList.add('on'); } };
+$('#rows').onpointerleave = () => { peek.classList.remove('on'); pv.pause(); };
+$('#links').onclick = (e) => copy(e.target, repos.map((r) => `${r.name}: ${link(r)}`).join('\n'));
+
+// ---------- play and pause, main loop
+$('#hold').onclick = () => { held = !held; $('#hold').textContent = held ? 'Play' : 'Pause'; since = clock(); if (held) { [pair[0], pair[1], wv].forEach((v) => v.pause()); } else { if (seen) pair[0].play().catch(() => {}); if (wallOn) wv.play().catch(() => {}); } run(); }; $('#hold').textContent = held ? 'Play' : 'Pause';
+let n = 0; const loop = () => { try {
+  if (add.open) { if (locked && !calm) drawFilm(); }
+  else if (dlg.open) { split = near(split, target, .16); if (S2) S2.draw(mv, { split, mode, H }); if (mv.duration) $('#mbeat b').style.left = mv.currentTime / mv.duration * 100 + '%'; }
+  else { if (seen) drawHero(); if (wallOn) drawWall(); if (++n % 3 === 0) vids.forEach((v, i) => { if (!v.paused && v.duration) pins[i].style.left = v.currentTime / v.duration * 100 + '%'; }); if (peek.classList.contains('on')) { px = near(px, tx, .16); py = near(py, ty, .16); peek.style.transform = `translate(${px}px,${py}px)`; } }
+} catch (e) { if (!loop.told) { loop.told = 1; console.error(e); } } requestAnimationFrame(loop); }; loop();
+}
+</script>
+</body>
+</html>
