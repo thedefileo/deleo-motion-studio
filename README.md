@@ -15,7 +15,7 @@ To tie the skill to one X post, set `POST` near the top of the script in `index.
 
 ## Credits
 
-Thirteen clips are trimmed demos from the projects themselves and stay under their own licences:
+Clips from thirteen projects are trimmed versions of their own demos and stay under their licences:
 
 - `lemo`, `island`, `hero`: [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `island` is also sped up.
 - `openmontage`: [OpenMontage](https://github.com/OpenMontageInc/OpenMontage), AGPL-3.0
@@ -31,4 +31,4 @@ Thirteen clips are trimmed demos from the projects themselves and stay under the
 - `threeui`: [ThreeUI](https://github.com/MengTo/threeui), MIT
 - `maxx`: [Motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing), Apache-2.0
 
-The other eleven were written by Claude Opus 5.6 and rendered with the repo they are credited to. Fonts: Funnel Display and Doto, SIL Open Font License.
+The other eleven clips were written by Claude Opus 5.6 and rendered with the repo they are credited to. Fonts: Funnel Display and Doto, SIL Open Font License.
